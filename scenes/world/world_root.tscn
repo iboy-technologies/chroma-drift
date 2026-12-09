@@ -1,9 +1,14 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/solar_car.tscn" id="1_solar_car"]
 [ext_resource type="Script" path="res://scripts/world/chunk_streamer.gd" id="2_chunk_streamer"]
 [ext_resource type="Script" path="res://scripts/world/object_pool.gd" id="3_object_pool"]
 [ext_resource type="Script" path="res://scripts/world/tidal_manager.gd" id="4_tidal_manager"]
+[ext_resource type="PackedScene" path="res://scenes/player/chase_camera_rig.tscn" id="5_camera_rig"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud_overlay.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/os_toast_banner.tscn" id="7_toast"]
+[ext_resource type="Shader" path="res://shaders/memory_tide.gdshader" id="8_tide_shader"]
+[ext_resource type="Shader" path="res://shaders/lumenite_glass.gdshader" id="9_lumenite_shader"]
 
 [sub_resource type="Environment" id="Environment_archipelago"]
 background_mode = 1
@@ -13,6 +18,18 @@ ambient_light_color = Color(0.85, 0.92, 0.95, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_tide"]
 size = Vector2(3000, 3000)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tide"]
+shader = ExtResource("8_tide_shader")
+
+[sub_resource type="BoxMesh" id="BoxMesh_monolith"]
+size = Vector3(8, 18, 8)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lumenite"]
+shader = ExtResource("9_lumenite_shader")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_monolith"]
+size = Vector3(8, 18, 8)
 
 [node name="WorldRoot" type="Node3D"]
 
@@ -35,9 +52,41 @@ script = ExtResource("4_tidal_manager")
 
 [node name="TidePlane" type="MeshInstance3D" parent="TidalManager"]
 mesh = SubResource("PlaneMesh_tide")
+surface_material_override/0 = SubResource("ShaderMaterial_tide")
 
 [node name="SolarCar" parent="." instance=ExtResource("1_solar_car")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 2, 250)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 2.2, 250)
+
+[node name="ChaseCameraRig" parent="." instance=ExtResource("5_camera_rig")]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 250, 3.5, 250)
+
+[node name="HudOverlay" parent="." instance=ExtResource("6_hud")]
+
+[node name="UiLayer" type="CanvasLayer" parent="."]
+
+[node name="OsToastBanner" parent="UiLayer" instance=ExtResource("7_toast")]
+
+[node name="LumeniteLandmarks" type="Node3D" parent="." groups=["building"]]
+
+[node name="MonolithNorth" type="StaticBody3D" parent="LumeniteLandmarks" groups=["building"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 232, 9, 215)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LumeniteLandmarks/MonolithNorth"]
+mesh = SubResource("BoxMesh_monolith")
+surface_material_override/0 = SubResource("ShaderMaterial_lumenite")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LumeniteLandmarks/MonolithNorth"]
+shape = SubResource("BoxShape3D_monolith")
+
+[node name="MonolithEast" type="StaticBody3D" parent="LumeniteLandmarks" groups=["building"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 268, 9, 215)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LumeniteLandmarks/MonolithEast"]
+mesh = SubResource("BoxMesh_monolith")
+surface_material_override/0 = SubResource("ShaderMaterial_lumenite")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LumeniteLandmarks/MonolithEast"]
+shape = SubResource("BoxShape3D_monolith")
 
 [node name="Zones" type="Node3D" parent="."]
 

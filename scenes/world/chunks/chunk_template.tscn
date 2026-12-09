@@ -1,4 +1,6 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Shader" path="res://shaders/salt_flat_crust.gdshader" id="1_salt"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
 size = Vector3(500, 1, 500)
@@ -6,11 +8,10 @@ size = Vector3(500, 1, 500)
 [sub_resource type="BoxMesh" id="BoxMesh_floor"]
 size = Vector3(500, 1, 500)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_greybox"]
-albedo_color = Color(0.35, 0.35, 0.35, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_salt"]
+shader = ExtResource("1_salt")
 
 [node name="ChunkTemplate" type="StaticBody3D"]
-position = Vector3(0, -0.5, 0)
 collision_layer = 1
 collision_mask = 1
 metadata/surface_friction = 0.65
@@ -20,4 +21,4 @@ shape = SubResource("BoxShape3D_floor")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("BoxMesh_floor")
-surface_material_override/0 = SubResource("StandardMaterial3D_greybox")
+surface_material_override/0 = SubResource("ShaderMaterial_salt")

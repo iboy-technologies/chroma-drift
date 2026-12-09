@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/solar_car.gd" id="1_solar_car"]
+[ext_resource type="Shader" path="res://shaders/solar_ion_chassis.gdshader" id="2_chassis_shader"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_chassis"]
 size = Vector3(2.0, 0.8, 4.2)
@@ -8,8 +9,12 @@ size = Vector3(2.0, 0.8, 4.2)
 [sub_resource type="BoxMesh" id="BoxMesh_chassis"]
 size = Vector3(1.9, 0.65, 4.0)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_chassis"]
+shader = ExtResource("2_chassis_shader")
+
 [node name="SolarCar" type="RigidBody3D" groups=["player"]]
 mass = 1200.0
+can_sleep = false
 script = ExtResource("1_solar_car")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
@@ -19,6 +24,7 @@ shape = SubResource("BoxShape3D_chassis")
 [node name="BodyMesh" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 mesh = SubResource("BoxMesh_chassis")
+surface_material_override/0 = SubResource("ShaderMaterial_chassis")
 
 [node name="WheelFL" type="RayCast3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.15, -1.35)

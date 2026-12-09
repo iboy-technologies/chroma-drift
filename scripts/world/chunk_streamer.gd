@@ -65,7 +65,7 @@ func _instantiate_chunk(coord: Vector2i) -> Node3D:
 		chunk_node = _create_fallback_chunk()
 
 	chunk_node.name = "Chunk_%d_%d" % [coord.x, coord.y]
-	chunk_node.position = Vector3(float(coord.x) * chunk_size, 0.0, float(coord.y) * chunk_size)
+	chunk_node.position = Vector3((float(coord.x) + 0.5) * chunk_size, 0.5, (float(coord.y) + 0.5) * chunk_size)
 	return chunk_node
 
 
