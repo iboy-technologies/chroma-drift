@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LoreLogResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/lore_log_resource.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"log_05"
+title = "Log #05: Heuristic Dispatcher NADIA"
+vault_id = &"prism_vault_a"
+transcript_text = "SYS_AUDIT // Dispatcher NADIA is a heuristic garbage-collector balancing KAELEN_09 pathfinding weights against Quick Race suspension stress-tests."
+act_required = 2

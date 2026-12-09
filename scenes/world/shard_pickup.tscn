@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/shard_pickup.gd" id="1_shard"]
+[ext_resource type="Shader" path="res://shaders/lumenite_glass.gdshader" id="2_lumenite"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_shard"]
+radius = 3.2
+
+[sub_resource type="PrismMesh" id="PrismMesh_shard"]
+size = Vector3(1.6, 2.6, 1.6)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shard"]
+shader = ExtResource("2_lumenite")
+shader_parameter/base_tint = Color(0.31, 0.95, 0.9, 0.92)
+shader_parameter/rim_color = Color(1, 0.72, 0.22, 1)
+
+[node name="ShardPickup" type="Area3D" groups=["shard"]]
+script = ExtResource("1_shard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("SphereShape3D_shard")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("PrismMesh_shard")
+surface_material_override/0 = SubResource("ShaderMaterial_shard")

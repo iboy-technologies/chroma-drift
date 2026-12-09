@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/solar_car.tscn" id="1_solar_car"]
 [ext_resource type="Script" path="res://scripts/world/chunk_streamer.gd" id="2_chunk_streamer"]
@@ -9,12 +9,30 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/os_toast_banner.tscn" id="7_toast"]
 [ext_resource type="Shader" path="res://shaders/memory_tide.gdshader" id="8_tide_shader"]
 [ext_resource type="Shader" path="res://shaders/lumenite_glass.gdshader" id="9_lumenite_shader"]
+[ext_resource type="PackedScene" path="res://scenes/ui/garage_inventory_ui.tscn" id="10_garage"]
+[ext_resource type="PackedScene" path="res://scenes/world/shard_pickup.tscn" id="11_shard"]
+[ext_resource type="PackedScene" path="res://scenes/world/core_lighthouse_vault.tscn" id="12_vault"]
+[ext_resource type="Shader" path="res://shaders/act3_glitch_post.gdshader" id="13_glitch_shader"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_archipelago"]
+sky_top_color = Color(0.18, 0.48, 0.78, 1)
+sky_horizon_color = Color(0.84, 0.88, 0.92, 1)
+ground_bottom_color = Color(0.035, 0.051, 0.141, 1)
+ground_horizon_color = Color(0.62, 0.74, 0.85, 1)
+
+[sub_resource type="Sky" id="Sky_archipelago"]
+sky_material = SubResource("ProceduralSkyMaterial_archipelago")
 
 [sub_resource type="Environment" id="Environment_archipelago"]
-background_mode = 1
-background_color = Color(0.55, 0.78, 0.9, 1)
-ambient_light_source = 2
+background_mode = 2
+sky = SubResource("Sky_archipelago")
+ambient_light_source = 3
 ambient_light_color = Color(0.85, 0.92, 0.95, 1)
+fog_enabled = true
+fog_light_color = Color(0.76, 0.85, 0.92, 1)
+fog_density = 0.0018
+glow_enabled = true
+glow_intensity = 0.45
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_tide"]
 size = Vector2(3000, 3000)
@@ -31,10 +49,14 @@ shader = ExtResource("9_lumenite_shader")
 [sub_resource type="BoxShape3D" id="BoxShape3D_monolith"]
 size = Vector3(8, 18, 8)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_glitch"]
+shader = ExtResource("13_glitch_shader")
+
 [node name="WorldRoot" type="Node3D"]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 50, 0)
+light_energy = 1.25
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -64,7 +86,18 @@ transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 
 
 [node name="UiLayer" type="CanvasLayer" parent="."]
 
+[node name="Act3GlitchOverlay" type="ColorRect" parent="UiLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("ShaderMaterial_glitch")
+
 [node name="OsToastBanner" parent="UiLayer" instance=ExtResource("7_toast")]
+
+[node name="GarageInventoryUi" parent="UiLayer" instance=ExtResource("10_garage")]
 
 [node name="LumeniteLandmarks" type="Node3D" parent="." groups=["building"]]
 
@@ -87,6 +120,34 @@ surface_material_override/0 = SubResource("ShaderMaterial_lumenite")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LumeniteLandmarks/MonolithEast"]
 shape = SubResource("BoxShape3D_monolith")
+
+[node name="MonolithBridgeSpan" type="StaticBody3D" parent="LumeniteLandmarks" groups=["building"]]
+transform = Transform3D(4.5, 0, 0, 0, 0.25, 0, 0, 0, 0.7, 250, 18, 215)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LumeniteLandmarks/MonolithBridgeSpan"]
+mesh = SubResource("BoxMesh_monolith")
+surface_material_override/0 = SubResource("ShaderMaterial_lumenite")
+
+[node name="Shards" type="Node3D" parent="."]
+
+[node name="Shard01" parent="Shards" instance=ExtResource("11_shard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 1.0, 225)
+shard_id = &"shard_01"
+
+[node name="Shard02" parent="Shards" instance=ExtResource("11_shard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 1.0, 165)
+shard_id = &"shard_02"
+
+[node name="Shard03" parent="Shards" instance=ExtResource("11_shard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 275, 1.0, 110)
+shard_id = &"shard_03"
+
+[node name="Shard04" parent="Shards" instance=ExtResource("11_shard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220, 1.0, 60)
+shard_id = &"shard_04"
+
+[node name="CoreLighthouseVault" parent="." instance=ExtResource("12_vault")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 1.0, 1650)
 
 [node name="Zones" type="Node3D" parent="."]
 

@@ -6,6 +6,7 @@ extends CanvasLayer
 @export var tide_label: Label
 @export var act_label: Label
 @export var progress_label: Label
+@export var credits_label: Label
 
 
 func _ready() -> void:
@@ -29,6 +30,16 @@ func _process(_delta: float) -> void:
 			speed_label.text = "%d KM/H" % kmh
 		if boost_bar != null:
 			boost_bar.value = car.boost_charge
+
+	var tide_node: Node = get_tree().current_scene.get_node_or_null("TidalManager") if get_tree().current_scene != null else null
+	if tide_node is TidalManager and tide_label != null:
+		var tm: TidalManager = tide_node as TidalManager
+		var status: String = "FLOODING" if tm.is_flooded else "NOMINAL"
+		tide_label.text = "TIDE: %.1fm [%s]" % [tm.current_height_m, status]
+
+	var pt: Node = get_node_or_null("/root/ProgressTracker")
+	if pt != null and credits_label != null:
+		credits_label.text = "%d CR" % int(pt.get("credits"))
 
 
 func _on_progress_updated(total_percent: float) -> void:
