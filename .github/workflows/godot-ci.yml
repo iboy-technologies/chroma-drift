@@ -1,0 +1,21 @@
+name: Godot Headless CI
+
+on:
+  push:
+    branches: [ main, "feat/**" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.4
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Import project & run headless verification
+        run: |
+          godot --headless --import --quit || true
+          godot --headless -s tests/verify_build.gd

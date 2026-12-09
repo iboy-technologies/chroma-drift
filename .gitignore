@@ -1,0 +1,12 @@
+# Godot 4+ ignores
+.godot/
+*.tmp
+*.bak
+*.swp
+export_presets.cfg
+.import/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/*.log
