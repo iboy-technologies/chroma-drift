@@ -1,0 +1,49 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud_overlay.gd" id="1_hud"]
+
+[node name="HudOverlay" type="CanvasLayer" node_paths=PackedStringArray("speed_label", "boost_bar", "tide_label", "act_label", "progress_label")]
+script = ExtResource("1_hud")
+speed_label = NodePath("TopLeft/VBox/SpeedLabel")
+boost_bar = NodePath("TopLeft/VBox/BoostBar")
+tide_label = NodePath("TopLeft/VBox/TideLabel")
+act_label = NodePath("TopRight/VBox/ActLabel")
+progress_label = NodePath("TopRight/VBox/ProgressLabel")
+
+[node name="TopLeft" type="MarginContainer" parent="."]
+offset_right = 260.0
+offset_bottom = 110.0
+
+[node name="VBox" type="VBoxContainer" parent="TopLeft"]
+layout_mode = 2
+
+[node name="SpeedLabel" type="Label" parent="TopLeft/VBox"]
+layout_mode = 2
+text = "0 KM/H"
+
+[node name="BoostBar" type="ProgressBar" parent="TopLeft/VBox"]
+layout_mode = 2
+value = 100.0
+
+[node name="TideLabel" type="Label" parent="TopLeft/VBox"]
+layout_mode = 2
+text = "TIDE: 0.3m"
+
+[node name="TopRight" type="MarginContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_bottom = 80.0
+grow_horizontal = 0
+
+[node name="VBox" type="VBoxContainer" parent="TopRight"]
+layout_mode = 2
+
+[node name="ActLabel" type="Label" parent="TopRight/VBox"]
+layout_mode = 2
+text = "ACT 1"
+
+[node name="ProgressLabel" type="Label" parent="TopRight/VBox"]
+layout_mode = 2
+text = "SYNC: 3.0%"

@@ -12,6 +12,15 @@ config_version=5
 
 config/name="Chroma Drift: The Glass Archipelago"
 config/features=PackedStringArray("4.7", "Forward Plus")
+run/main_scene="res://scenes/world/world_root.tscn"
+
+[autoload]
+
+GameManager="*res://autoload/game_manager.gd"
+NotificationBus="*res://autoload/notification_bus.gd"
+ProgressTracker="*res://autoload/progress_tracker.gd"
+InventoryManager="*res://autoload/inventory_manager.gd"
+SaveManager="*res://autoload/save_manager.gd"
 
 [input]
 

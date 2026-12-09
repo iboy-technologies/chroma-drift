@@ -11,8 +11,12 @@ func _assert_true(condition: bool, label: String) -> void:
 		print("[CI PASS] " + label)
 
 
-func _init() -> void:
-	print("[CI] Starting Chroma Drift Autonomous Verification (Phase 0 + Phase 1)...")
+func _initialize() -> void:
+	call_deferred("_run_all_tests")
+
+
+func _run_all_tests() -> void:
+	print("[CI] Starting Chroma Drift Autonomous Verification (Phase 0 - Phase 2)...")
 
 	_verify_phase_0()
 	_verify_phase_1_solar_car()
@@ -20,6 +24,8 @@ func _init() -> void:
 	_verify_phase_1_object_pool()
 	_verify_phase_1_tidal_manager()
 	_verify_phase_1_world_root()
+	_verify_phase_2_progression_and_save()
+	_verify_phase_2_ui_scenes()
 
 	if _failures > 0:
 		push_error("[CI] Verification failed with %d error(s). Exit 1." % _failures)
@@ -135,3 +141,71 @@ func _verify_phase_1_world_root() -> void:
 	_assert_true(world.get_node_or_null("TidalManager") is TidalManager, "WorldRoot has TidalManager")
 	_assert_true(world.get_node_or_null("SolarCar") is SolarCar, "WorldRoot has SolarCar")
 	world.free()
+
+
+func _verify_phase_2_progression_and_save() -> void:
+	var pt: Node = get_root().get_node_or_null("ProgressTracker")
+	var gm: Node = get_root().get_node_or_null("GameManager")
+	var nb: Node = get_root().get_node_or_null("NotificationBus")
+	var inv: Node = get_root().get_node_or_null("InventoryManager")
+	var sm: Node = get_root().get_node_or_null("SaveManager")
+
+	_assert_true(pt != null, "Autoload ProgressTracker registered")
+	_assert_true(gm != null, "Autoload GameManager registered")
+	_assert_true(nb != null, "Autoload NotificationBus registered")
+	_assert_true(inv != null, "Autoload InventoryManager registered")
+	_assert_true(sm != null, "Autoload SaveManager registered")
+	if pt == null or gm == null or nb == null or inv == null or sm == null:
+		return
+
+	pt.call(&"reset_state")
+	inv.call(&"reset_state")
+	gm.set("act_stage", 1)
+	_assert_true(is_equal_approx(float(pt.call(&"get_completion_percent")), 3.0), "Fresh ProgressTracker equals 3.0% (1/5 zones)")
+
+	# Test InventoryManager upgrade math
+	var cryo_tires: PartResource = PartResource.new()
+	cryo_tires.id = &"salt_bite_cryo_tires"
+	cryo_tires.display_name = "Salt-Bite Cryo Tires"
+	cryo_tires.cost_credits = 400
+	cryo_tires.stat_modifiers = {"drift_grip": 0.18}
+	pt.set("credits", 500)
+	_assert_true(bool(inv.call(&"purchase_part", cryo_tires)), "InventoryManager purchases Salt-Bite Cryo Tires")
+	var car: SolarCar = (load("res://scenes/solar_car.tscn") as PackedScene).instantiate() as SolarCar
+	inv.call(&"apply_to_car", car)
+	_assert_true(is_equal_approx(float(car.current_stats["drift_grip"]), 0.83), "Equipped Cryo Tires boost drift_grip to 0.83")
+	car.free()
+
+	# Test Act III trigger at >= 70%
+	var shards: Dictionary = pt.get("collected_shards") as Dictionary
+	var contracts: Dictionary = pt.get("completed_contracts") as Dictionary
+	for i: int in range(24):
+		shards["shard_" + str(i)] = true
+	for i: int in range(12):
+		contracts["c_" + str(i)] = true
+	pt.call(&"evaluate_act_progression")
+	_assert_true(float(pt.call(&"get_completion_percent")) >= 75.0, "24 shards + 12 contracts >= 75.0%")
+	_assert_true(int(gm.get("act_stage")) == 3, "Act III unlocks at >= 70% completion")
+
+	# Test SaveManager round-trip
+	var test_save_path: String = "user://test_ci_save.json"
+	pt.set("credits", 1337)
+	_assert_true(bool(sm.call(&"save_game", test_save_path)), "SaveManager saves JSON")
+	pt.set("credits", 0)
+	_assert_true(bool(sm.call(&"load_game", test_save_path)), "SaveManager loads JSON")
+	_assert_true(int(pt.get("credits")) == 1337, "SaveManager round-trips credits == 1337")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_save_path))
+
+
+func _verify_phase_2_ui_scenes() -> void:
+	for path: String in [
+		"res://scenes/ui/hud_overlay.tscn",
+		"res://scenes/ui/os_toast_banner.tscn",
+		"res://scenes/ui/garage_inventory_ui.tscn",
+	]:
+		var packed: PackedScene = load(path) as PackedScene
+		_assert_true(packed != null, "UI scene loads: " + path)
+		if packed != null:
+			var inst: Node = packed.instantiate()
+			_assert_true(inst != null, "UI scene instantiates: " + path)
+			inst.free()

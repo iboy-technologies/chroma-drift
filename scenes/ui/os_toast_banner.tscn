@@ -1,0 +1,47 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/os_toast_banner.gd" id="1_toast"]
+
+[node name="OsToastBanner" type="Control" node_paths=PackedStringArray("panel", "title_label", "body_label", "clock_label")]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -380.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 116.0
+grow_horizontal = 0
+script = ExtResource("1_toast")
+panel = NodePath("PanelContainer")
+title_label = NodePath("PanelContainer/VBox/Header/TitleLabel")
+body_label = NodePath("PanelContainer/VBox/BodyLabel")
+clock_label = NodePath("PanelContainer/VBox/Header/ClockLabel")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="PanelContainer/VBox"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "OS NOTICE"
+
+[node name="ClockLabel" type="Label" parent="PanelContainer/VBox/Header"]
+layout_mode = 2
+text = "16:42:00"
+
+[node name="BodyLabel" type="Label" parent="PanelContainer/VBox"]
+layout_mode = 2
+text = ""
+autowrap_mode = 2
