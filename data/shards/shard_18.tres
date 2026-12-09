@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ShardResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/shard_resource.gd" id="1_0b5xu"]
+
+[resource]
+script = ExtResource("1_0b5xu")
+id = &"shard_18"
+zone_id = &"Prism Docks"
+world_position = Vector3(900, 2.5, 300)
+requires_resonance = true

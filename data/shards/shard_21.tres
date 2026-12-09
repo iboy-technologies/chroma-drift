@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ShardResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/shard_resource.gd" id="1_26gwr"]
+
+[resource]
+script = ExtResource("1_26gwr")
+id = &"shard_21"
+world_position = Vector3(120, 2.5, 750)
+requires_resonance = true

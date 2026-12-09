@@ -19,3 +19,4 @@ jobs:
         run: |
           godot --headless --import --quit || true
           godot --headless -s tests/verify_build.gd
+          godot --headless -s tests/verify_full_run.gd

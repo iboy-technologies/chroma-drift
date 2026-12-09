@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TrackResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/track_resource.gd" id="1_un82m"]
+
+[resource]
+script = ExtResource("1_un82m")
+id = &"lumenite_causeway_dash"
+display_name = "Lumenite Causeway Dash"
+checkpoints = Array[Vector3]([Vector3(590, 2, 250), Vector3(556.15204, 2, 397.88828), Vector3(461.34738, 2, 516.3312), Vector3(324.46228, 2, 581.746), Vector3(172.75128, 2, 581.1082), Vector3(36.420967, 2, 514.54486), Vector3(-57.38453, 2, 395.30917), Vector3(-89.98798, 2, 247.14154), Vector3(-54.89786, 2, 99.54305), Vector3(40.899193, 2, -18.098587)])
+par_time_sec = 68.0
+reward_credits = 600
+par_bonus_credits = 200
+act_required = 2
+requires_low_tide = true

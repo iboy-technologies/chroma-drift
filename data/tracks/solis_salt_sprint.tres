@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="TrackResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/track_resource.gd" id="1_0ayuv"]
+
+[resource]
+script = ExtResource("1_0ayuv")
+id = &"solis_salt_sprint"
+display_name = "Solis Salt Sprint"
+checkpoints = Array[Vector3]([Vector3(430, 2, 250), Vector3(412.08047, 2, 328.2938), Vector3(361.8898, 2, 390.99884), Vector3(289.4212, 2, 425.63022), Vector3(209.10362, 2, 425.29257), Vector3(136.92874, 2, 390.05316), Vector3(87.26701, 2, 326.92838), Vector3(70.00636, 2, 248.4867)])
+par_time_sec = 52.0
+par_bonus_credits = 200

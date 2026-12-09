@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TrackResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/track_resource.gd" id="1_2c2kg"]
+
+[resource]
+script = ExtResource("1_2c2kg")
+id = &"prism_viaduct_loop"
+display_name = "Prism Viaduct Loop"
+checkpoints = Array[Vector3]([Vector3(470, 2, 250), Vector3(448.09836, 2, 345.6924), Vector3(386.75418, 2, 422.3319), Vector3(298.18146, 2, 464.65915), Vector3(200.01553, 2, 464.2465), Vector3(111.8018, 2, 421.17612), Vector3(51.10413, 2, 344.02356), Vector3(30.007774, 2, 248.1504), Vector3(52.71315, 2, 152.64551), Vector3(114.69948, 2, 76.524445), Vector3(203.62492, 2, 34.943375), Vector3(301.7839, 2, 36.181324)])
+par_time_sec = 78.5
+reward_credits = 550
+par_bonus_credits = 200

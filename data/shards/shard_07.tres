@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ShardResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/shard_resource.gd" id="1_ktydp"]
+
+[resource]
+script = ExtResource("1_ktydp")
+id = &"shard_07"
+zone_id = &"North Salt Flats"
+world_position = Vector3(-400, 2.5, -150)

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ShardResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/shard_resource.gd" id="1_vv6ce"]
+
+[resource]
+script = ExtResource("1_vv6ce")
+id = &"shard_15"
+zone_id = &"Core Lighthouse"
+world_position = Vector3(120, 2.5, 300)
+requires_resonance = true

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PartResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/part_resource.gd" id="1_77cir"]
+
+[resource]
+script = ExtResource("1_77cir")
+id = &"dual_junction_solar_array"
+display_name = "Dual-Junction Solar Array"
+description = "Increases regen_rate by +0.45 and boosts top_speed by +6.0 m/s."
+cost_credits = 750
+act_required = 2
+stat_modifiers = {
+"regen_rate": 0.45,
+"top_speed": 6.0
+}

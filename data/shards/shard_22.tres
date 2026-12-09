@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ShardResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/shard_resource.gd" id="1_odnpt"]
+
+[resource]
+script = ExtResource("1_odnpt")
+id = &"shard_22"
+zone_id = &"North Salt Flats"
+world_position = Vector3(380, 2.5, 750)
+requires_resonance = true

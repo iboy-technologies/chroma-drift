@@ -21,6 +21,7 @@ NotificationBus="*res://autoload/notification_bus.gd"
 ProgressTracker="*res://autoload/progress_tracker.gd"
 InventoryManager="*res://autoload/inventory_manager.gd"
 SaveManager="*res://autoload/save_manager.gd"
+ProceduralAudioEngine="*res://autoload/procedural_audio_engine.gd"
 
 [input]
 

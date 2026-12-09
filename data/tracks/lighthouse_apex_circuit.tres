@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TrackResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/track_resource.gd" id="1_xpqa5"]
+
+[resource]
+script = ExtResource("1_xpqa5")
+id = &"lighthouse_apex_circuit"
+display_name = "Lighthouse Apex Circuit"
+checkpoints = Array[Vector3]([Vector3(630, 2, 250), Vector3(592.1699, 2, 415.2869), Vector3(486.2118, 2, 547.66425), Vector3(333.22253, 2, 620.7749), Vector3(163.66321, 2, 620.0621), Vector3(11.2940235, 2, 545.6678), Vector3(-93.54742, 2, 412.40436), Vector3(-129.98657, 2, 246.80525), Vector3(-90.768196, 2, 81.84223), Vector3(16.299097, 2, -49.639595), Vector3(169.8976, 2, -121.46144), Vector3(339.44495, 2, -119.323166), Vector3(491.1833, 2, -43.650505), Vector3(594.90063, 2, 90.48967)])
+par_time_sec = 88.0
+reward_credits = 1100
+par_bonus_credits = 200
+act_required = 3

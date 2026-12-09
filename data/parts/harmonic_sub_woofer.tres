@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PartResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/part_resource.gd" id="1_o3h6r"]
+
+[resource]
+script = ExtResource("1_o3h6r")
+id = &"harmonic_sub_woofer"
+display_name = "Harmonic Sub-Woofer"
+description = "Expands Resonance Horn radius from 35m to 55m and doubles scan speed."
+cost_credits = 900
+shards_required = 3
+pulse_radius_override = 55.0
+scan_speed_multiplier = 2.0

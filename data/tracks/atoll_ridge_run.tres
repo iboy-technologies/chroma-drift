@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TrackResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/track_resource.gd" id="1_aq5s3"]
+
+[resource]
+script = ExtResource("1_aq5s3")
+id = &"atoll_ridge_run"
+display_name = "Atoll Ridge Run"
+checkpoints = Array[Vector3]([Vector3(550, 2, 250), Vector3(520.13416, 2, 380.48965), Vector3(436.483, 2, 484.99808), Vector3(315.702, 2, 542.717), Vector3(181.83937, 2, 542.1543), Vector3(61.547913, 2, 483.42197), Vector3(-21.221643, 2, 378.21396), Vector3(-49.9894, 2, 247.47783), Vector3(-19.027525, 2, 117.243866), Vector3(65.49929, 2, 13.442424)])
+par_time_sec = 64.0
+reward_credits = 450
+par_bonus_credits = 200

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TrackResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/track_resource.gd" id="1_pxpmj"]
+
+[resource]
+script = ExtResource("1_pxpmj")
+id = &"tide_run_gauntlet"
+display_name = "Tide-Run Gauntlet"
+checkpoints = Array[Vector3]([Vector3(510, 2, 250), Vector3(484.11624, 2, 363.09103), Vector3(411.6186, 2, 453.665), Vector3(306.94174, 2, 503.68808), Vector3(190.92746, 2, 503.20038), Vector3(86.67486, 2, 452.29904), Vector3(14.941243, 2, 361.11877), Vector3(-9.990811, 2, 247.81412), Vector3(16.842812, 2, 134.94469), Vector3(90.09938, 2, 44.983433), Vector3(195.19308, 2, -4.1578307), Vector3(311.1992, 2, -2.694798), Vector3(415.02014, 2, 49.081234), Vector3(485.98465, 2, 140.86136), Vector3(509.96326, 2, 254.37161)])
+par_time_sec = 95.0
+reward_credits = 950
+par_bonus_credits = 200
+act_required = 2
+requires_low_tide = true

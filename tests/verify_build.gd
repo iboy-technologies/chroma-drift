@@ -26,6 +26,8 @@ func _run_all_tests() -> void:
 	_verify_phase_1_world_root()
 	_verify_phase_2_progression_and_save()
 	_verify_phase_2_ui_scenes()
+	_verify_phase_3_shaders_and_catalog()
+	_verify_phase_4_core_lighthouse()
 
 	if _failures > 0:
 		push_error("[CI] Verification failed with %d error(s). Exit 1." % _failures)
@@ -209,3 +211,45 @@ func _verify_phase_2_ui_scenes() -> void:
 			var inst: Node = packed.instantiate()
 			_assert_true(inst != null, "UI scene instantiates: " + path)
 			inst.free()
+
+
+func _verify_phase_3_shaders_and_catalog() -> void:
+	for shader_path: String in [
+		"res://shaders/lumenite_glass.gdshader",
+		"res://shaders/memory_tide.gdshader",
+		"res://shaders/salt_flat_crust.gdshader",
+		"res://shaders/solar_ion_chassis.gdshader",
+		"res://shaders/act3_glitch_post.gdshader",
+	]:
+		var sh: Shader = load(shader_path) as Shader
+		_assert_true(sh != null and not sh.code.is_empty(), "Shader loads: " + shader_path)
+
+	var pae: Node = get_root().get_node_or_null("ProceduralAudioEngine")
+	_assert_true(pae != null, "Autoload ProceduralAudioEngine registered")
+
+	_assert_true(_count_tres("res://data/parts") == 3, "Catalog has 3 PartResource files")
+	_assert_true(_count_tres("res://data/tracks") == 6, "Catalog has 6 TrackResource files")
+	_assert_true(_count_tres("res://data/contracts") == 12, "Catalog has 12 ContractResource files")
+	_assert_true(_count_tres("res://data/shards") == 24, "Catalog has 24 ShardResource files")
+	_assert_true(_count_tres("res://data/lore") >= 1, "Catalog has LoreLogResource files")
+
+
+func _count_tres(dir_path: String) -> int:
+	var count: int = 0
+	for f: String in DirAccess.get_files_at(dir_path):
+		if f.ends_with(".tres"):
+			count += 1
+	return count
+
+
+func _verify_phase_4_core_lighthouse() -> void:
+	var gm: Node = get_root().get_node_or_null("GameManager")
+	if gm != null:
+		gm.set("act_stage", 3)
+	var packed: PackedScene = load("res://scenes/world/core_lighthouse_vault.tscn") as PackedScene
+	_assert_true(packed != null, "CoreLighthouseVault scene loads")
+	if packed != null:
+		var vault: CoreLighthouseTerminal = packed.instantiate() as CoreLighthouseTerminal
+		get_root().add_child(vault)
+		_assert_true(vault.attempt_breach(1.0), "CoreLighthouseTerminal breaches at low tide in Act III")
+		vault.queue_free()

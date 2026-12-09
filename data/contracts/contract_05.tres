@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ContractResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/contract_resource.gd" id="1_u4k3b"]
+
+[resource]
+script = ExtResource("1_u4k3b")
+id = &"contract_05"
+title = "Aethelgard Run #05 (SCAVENGE)"
+contract_type = &"SCAVENGE"
+act_required = 2
+target_position = Vector3(490, 2, 260)
+time_limit_sec = 107.0
+reward_credits = 450
+reward_reputation = 18

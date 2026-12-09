@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ContractResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/contract_resource.gd" id="1_tcrln"]
+
+[resource]
+script = ExtResource("1_tcrln")
+id = &"contract_03"
+title = "Aethelgard Run #03 (RESONANCE_SCAN)"
+contract_type = &"RESONANCE_SCAN"
+target_position = Vector3(320, 2, -20)
+time_limit_sec = 91.0
+reward_credits = 350
+reward_reputation = 14

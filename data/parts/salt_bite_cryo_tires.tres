@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PartResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/part_resource.gd" id="1_jje34"]
+
+[resource]
+script = ExtResource("1_jje34")
+id = &"salt_bite_cryo_tires"
+display_name = "Salt-Bite Cryo Tires"
+description = "Increases drift_grip by +0.18 on low-friction salt and wet causeways."
+stat_modifiers = {
+"drift_grip": 0.18
+}

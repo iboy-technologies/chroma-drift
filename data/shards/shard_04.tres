@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ShardResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/shard_resource.gd" id="1_4088a"]
+
+[resource]
+script = ExtResource("1_4088a")
+id = &"shard_04"
+zone_id = &"Sunken Causeway"
+world_position = Vector3(380, 2.5, -600)

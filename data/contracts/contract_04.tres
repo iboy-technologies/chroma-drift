@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ContractResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/contract_resource.gd" id="1_oeeno"]
+
+[resource]
+script = ExtResource("1_oeeno")
+id = &"contract_04"
+title = "Aethelgard Run #04 (DELIVERY)"
+target_position = Vector3(405, 2, 120)
+time_limit_sec = 99.0
+reward_credits = 400
+reward_reputation = 16

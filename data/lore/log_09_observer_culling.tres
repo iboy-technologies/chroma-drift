@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LoreLogResource" format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/lore_log_resource.gd" id="1_7shwx"]
+
+[resource]
+script = ExtResource("1_7shwx")
+id = &"log_09"
+title = "Log #09: Observer Culling"
+vault_id = &"prism_vault_b"
+transcript_text = "DIAGNOSTIC_LOG_09 // Lumenite structures fail to materialize outside KAELEN_09 sensor frustum. Acoustic ping forces local geometry allocation."
+act_required = 2
