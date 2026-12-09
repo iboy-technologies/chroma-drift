@@ -63,7 +63,7 @@ func _run_full_soak() -> void:
 	qrm.queue_free()
 
 	var pct: float = float(pt.call(&"get_completion_percent"))
-	_assert_true(is_equal_approx(pct, 100.0), "100% completion reached (%.1f%%)" % pct)
+	_assert_true(is_equal_approx(pct, 100.0), "100%% completion reached (%.1f%%)" % pct)
 	_assert_true(int(gm.get("act_stage")) == 3, "Act III active at 100%")
 
 	# 5. Breach Core Lighthouse Terminal at low tide
